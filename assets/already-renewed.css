@@ -1,0 +1,49 @@
+/* Lone Star Notary Bond opt-out confirm. No web fonts. Navy #1f4e79. */
+:root { --navy: #1f4e79; --ink: #1a2a3a; --muted: #4a5b6b; --bg: #f4f6f8; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+.top {
+  background: var(--navy);
+  color: #fff;
+  padding: 1rem 1.25rem;
+}
+.brand {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-size: 1.05rem;
+}
+.card {
+  max-width: 32rem;
+  margin: 2.5rem auto;
+  background: #fff;
+  padding: 2rem 1.5rem;
+  border-radius: 6px;
+  border: 1px solid #d5dde5;
+}
+h1 {
+  font-size: 1.35rem;
+  margin: 0 0 0.75rem;
+  color: var(--navy);
+}
+.lede { margin: 0 0 1.5rem; color: var(--muted); }
+form { margin: 0; }
+button[type="submit"] {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--navy);
+  border: 0;
+  border-radius: 4px;
+  padding: 0.7rem 1.4rem;
+  cursor: pointer;
+}
+button[type="submit"]:hover { filter: brightness(1.08); }

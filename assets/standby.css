@@ -1,0 +1,8 @@
+/* Standby mirror only. Added by scripts/sync-standby-mirror.mjs. */
+.standby-banner{background:#0E2E36;color:#fff;font:600 15px/1.4 "Open Sans",system-ui,sans-serif;text-align:center;padding:10px 16px}
+.standby-banner a{color:#fff;text-decoration:underline}
+.standby-fallback{border:2px solid #0E2E36;border-radius:10px;padding:18px 20px;background:#f4f8f9;color:#0E2E36}
+.standby-fallback-title{margin:0 0 8px;font-weight:700;font-size:1.1rem}
+.standby-fallback p{margin:0 0 10px}
+.standby-fallback p:last-child{margin-bottom:0}
+.standby-fallback a{color:#0E2E36;font-weight:700}

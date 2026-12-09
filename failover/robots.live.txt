@@ -1,0 +1,135 @@
+# Stockton-Hill Insurance
+# AI search and answer engines are welcome to read and cite this site (public marketing pages only).
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: YouBot
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+User-agent: Bytespider
+Allow: /
+Disallow: /api/
+Disallow: /agent-login
+Disallow: /agent/
+
+Sitemap: https://www.stocktonhillinsurance.com/sitemap.xml

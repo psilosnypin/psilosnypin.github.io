@@ -1,0 +1,3 @@
+# FAILOVER-NOINDEX: standby copy. The real robots rules are in failover/robots.live.txt.
+User-agent: *
+Disallow: /

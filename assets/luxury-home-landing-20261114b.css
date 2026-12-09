@@ -1,0 +1,57 @@
+/* Scoped to /luxury-home-quote/ only. */
+.page-hero.lux-hero .lux-in {
+  display: grid;
+  gap: .75rem;
+  align-items: center;
+}
+.page-hero.lux-hero .lux-photo {
+  margin: 0;
+}
+.page-hero.lux-hero .lux-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1600 / 1065;
+  object-fit: cover;
+  border-radius: var(--r, 10px);
+  max-height: 210px;
+}
+.page-hero.lux-hero .lux-photo figcaption {
+  font-size: .72rem;
+  color: var(--ink-soft, #43565c);
+  margin-top: .2rem;
+}
+.page-hero.lux-hero .lux-points {
+  margin: .45rem 0 0;
+  padding-left: 1.15rem;
+  font-size: .95rem;
+  line-height: 1.4;
+}
+.page-hero.lux-hero .lux-points li + li {
+  margin-top: .15rem;
+}
+.page-hero.lux-hero .lux-note {
+  margin: .35rem 0 0;
+  font-size: .8rem;
+  color: var(--ink-soft, #43565c);
+}
+@media (max-width: 819px) {
+  .page-hero.lux-hero .lux-copy { display: contents; }
+  .page-hero.lux-hero .lux-in { gap: 0; }
+  .page-hero.lux-hero .lux-copy > h1 { order: 1; }
+  .page-hero.lux-hero .lead { order: 2; }
+  .page-hero.lux-hero .lux-photo { order: 3; margin-top: .5rem; }
+  .page-hero.lux-hero .lux-photo img { max-height: 150px; }
+  .page-hero.lux-hero .lux-points { order: 4; font-size: .9rem; }
+  .page-hero.lux-hero .talk-to-us { order: 5; }
+  .page-hero.lux-hero .lux-note { order: 6; }
+}
+@media (min-width: 820px) {
+  .page-hero.lux-hero .lux-in {
+    grid-template-columns: 1.15fr .85fr;
+    gap: 1.5rem;
+  }
+  .page-hero.lux-hero .lux-photo img {
+    max-height: 290px;
+  }
+}

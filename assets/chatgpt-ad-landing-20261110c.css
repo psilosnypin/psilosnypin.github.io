@@ -1,0 +1,14 @@
+/* Scoped to /get-a-quote/ only. */
+.page-hero .talk-to-us {
+  margin: .4rem 0 0;
+  font-weight: 600;
+}
+.page-hero .talk-to-us a {
+  text-decoration: underline;
+}
+
+#form-personal-quote-referred_by[readonly] {
+  background: #e8ecee;
+  color: #5c6b70;
+  cursor: default;
+}
