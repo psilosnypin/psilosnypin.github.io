@@ -1,0 +1,5 @@
+/* Claims page only (Dec 12, 2026): first and last name side by side, tidy contact lines in the right column. */
+@media (min-width:600px){#form-claims{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem}#form-claims>*{grid-column:1/-1}#form-claims>.field.half{grid-column:auto}}
+#claim-form .claims-contact-lines{list-style:none;margin:.2rem 0 0;padding:.8rem 0 0;border-top:1px solid #d9e2e4;display:grid;gap:.3rem}
+#claim-form .claims-contact-lines a{white-space:nowrap}
+@media (min-width:900px){#claim-form .quote-layout-aside{padding:.2rem 0 0 .4rem}}
