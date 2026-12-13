@@ -1,0 +1,2 @@
+/* Renewal page only (Dec 12, 2026): first and last name side by side. */
+@media (min-width:600px){#form-renewal{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem}#form-renewal>*{grid-column:1/-1}#form-renewal>.field.half{grid-column:auto}}
