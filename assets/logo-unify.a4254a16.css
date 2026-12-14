@@ -1,0 +1,7 @@
+/* Footer logo: same H mark and same two-line lockup as the header, recolored for the dark footer. */
+.site-footer .footer-logo{display:inline-flex;align-items:center;gap:.8rem;text-decoration:none;color:#fff;margin:0 0 .5rem}
+.site-footer .footer-logo img{width:56px;height:auto;flex:none}
+.site-footer .footer-logo .brand-text{display:flex;flex-direction:column;line-height:1.05;font-family:var(--f-head)}
+.site-footer .footer-logo .brand-top{font-weight:800;font-size:1.35rem;letter-spacing:.01em;color:#fff}
+.site-footer .footer-logo .brand-bottom{font-weight:600;font-size:.88rem;letter-spacing:.38em;text-transform:uppercase;color:var(--green)}
+@media (max-width:640px){.site-footer .footer-logo img{width:48px}.site-footer .footer-logo .brand-top{font-size:1.25rem}.site-footer .footer-logo .brand-bottom{font-size:.82rem}}
