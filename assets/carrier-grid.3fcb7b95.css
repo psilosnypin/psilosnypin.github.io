@@ -1,0 +1,7 @@
+/* Carrier logo grids: flex rows so a short last row is centered and never leaves an empty cell. */
+.logo-grid,.carrier-grid{display:flex;flex-wrap:wrap;justify-content:center;--cg-n:2}
+.logo-grid>li,.carrier-grid>li{flex:0 0 calc((100% - (var(--cg-n) - 1) * .9rem) / var(--cg-n));min-width:0;box-sizing:border-box}
+.carrier-grid>li[hidden]{display:none}
+@media(min-width:600px){.logo-grid,.carrier-grid{--cg-n:3}}
+@media(min-width:900px){.logo-grid{--cg-n:7}.carrier-grid{--cg-n:4}}
+@media(min-width:1100px){.carrier-grid{--cg-n:7}}
