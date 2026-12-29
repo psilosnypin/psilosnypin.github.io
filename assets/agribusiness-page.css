@@ -1,0 +1,21 @@
+/* Agribusiness page additions. Preview only until approved. */
+.agri-prespring .lead-note{font-size:1.05rem}
+.agri-counties{display:grid;gap:1.2rem;margin-top:1.2rem}
+@media (min-width:800px){.agri-counties{grid-template-columns:1fr 1fr}}
+.agri-county{background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:var(--r);padding:1.15rem 1.2rem;box-shadow:var(--shadow)}
+.agri-county h3{margin-top:0}
+.agri-county ul{margin-bottom:.4em}
+.agri-source{color:var(--ink-soft);font-size:.92rem;margin-top:1rem}
+.agri-jason{display:grid;gap:1.4rem;align-items:center}
+@media (min-width:760px){.agri-jason{grid-template-columns:220px 1fr}}
+.agri-jason picture,.agri-jason img{width:100%;max-width:220px;border-radius:var(--r);box-shadow:var(--shadow)}
+.agri-gate{background:var(--tint);border:1px solid var(--line);border-radius:var(--r);padding:1.3rem 1.2rem 1.4rem}
+.agri-gate form{display:grid;gap:.85rem;max-width:36rem}
+.agri-gate label{display:grid;gap:.3rem;font-weight:700;color:var(--teal)}
+.agri-gate input[type=text],.agri-gate input[type=email],.agri-gate input[type=tel]{font:inherit;padding:.65rem .75rem;border:1px solid #b7c4b0;border-radius:8px;background:#fff;color:var(--ink)}
+.agri-gate .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.agri-gate .hint{font-weight:400;color:var(--ink-soft);font-size:.92rem}
+.agri-status{margin:.4rem 0 0}
+.agri-status[data-kind=error]{color:#8a1c1c}
+.agri-download{margin-top:.8rem}
+.agri-download[hidden],.agri-status[hidden]{display:none}
