@@ -65,3 +65,45 @@ main:has(> .programs-light) > .section.contact-section{background:var(--paper)}
 @media(max-width:1023px){
 .programs-light .coverage-panel h2{max-width:none;white-space:normal;text-wrap:balance;line-height:1.2}
 }
+
+/* Popular links: one line on desktop, horizontal scrolling on smaller screens. */
+.programs-light .quick-links{white-space:nowrap;text-wrap:nowrap;font-size:1rem;word-spacing:normal;letter-spacing:normal;box-sizing:border-box;max-width:100%}
+.programs-light .quick-links a{white-space:nowrap;font-size:inherit}
+@media(min-width:1280px){
+.programs-light .quick-links{display:block;text-align:center}
+}
+@media(max-width:1279px){
+.programs-light .quick-links{display:block;text-align:left;width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scroll-padding-inline:4px;padding:5px 4px;font-size:1rem;word-spacing:normal;letter-spacing:normal}
+.programs-light .quick-links::-webkit-scrollbar{display:none;width:0;height:0}
+.programs-light .quick-links a{display:inline-block;scroll-snap-align:start;padding-block:4px}
+}
+@media(max-width:1279px){
+.programs-light .quick-links a:focus-visible{outline-offset:-3px}
+.programs-light .quick-links a:first-of-type{scroll-snap-align:none}
+.programs-light .quick-links::before{content:"";display:inline-block;width:0;height:1px;vertical-align:middle;scroll-snap-align:start}
+}
+
+/* Coverage categories: light green tint behind the whole category on hover and keyboard focus. */
+.programs-light .coverage-cell{position:relative;isolation:isolate;box-shadow:none}
+.programs-light .coverage-cell::before{content:"";position:absolute;inset:0 -8px;z-index:-1;border-radius:10px;background:#eaf4d8;opacity:0;pointer-events:none;transition:opacity .2s ease}
+@media(min-width:640px) and (max-width:1023px){
+.programs-light .coverage-cell:nth-child(odd){padding-left:0}
+.programs-light .coverage-cell:nth-child(odd)::before{inset:0 8px 0 -8px}
+.programs-light .coverage-cell:nth-child(even)::before{inset:0 -8px 0 8px}
+}
+@media(min-width:1024px){
+.programs-light .coverage-cell{padding-top:1rem;padding-bottom:1rem}
+.programs-light .coverage-cell::before{inset:0 8px}
+.programs-light .coverage-cell:first-child::before{left:-12px;right:8px}
+}
+@media(hover:hover){
+.programs-light .coverage-cell:hover::before{opacity:1}
+.programs-light .coverage-cell:hover .coverage-icon-wrap{background:#99cc3340}
+}
+.programs-light .coverage-cell:focus-visible{outline:none;box-shadow:none}
+.programs-light .coverage-cell:focus-visible::before{opacity:1;outline:2px solid var(--green-btn);outline-offset:-2px}
+.programs-light .coverage-cell:focus-visible h3{color:var(--green-link)}
+.programs-light .coverage-cell:focus-visible .coverage-icon-wrap{background:#99cc3340}
+@media(prefers-reduced-motion:reduce){
+.programs-light .coverage-cell::before{transition:none}
+}
