@@ -4,10 +4,14 @@
   var root = document.getElementById("pc-app");
   if (!root) return;
 
-  var tabUpload = document.getElementById("pc-tab-upload");
-  var tabQuestions = document.getElementById("pc-tab-questions");
-  var panelUpload = document.getElementById("pc-panel-upload");
-  var panelQuestions = document.getElementById("pc-panel-questions");
+  var choiceScreen = document.getElementById("pc-choice-screen");
+  var uploadScreen = document.getElementById("pc-upload-screen");
+  var chooseCompare = document.getElementById("pc-choose-compare");
+  var chooseGaps = document.getElementById("pc-choose-gaps");
+  var backBtn = document.getElementById("pc-back-btn");
+  var uploadTitle = document.getElementById("pc-upload-title");
+  var uploadSub = document.getElementById("pc-upload-sub");
+  var dropzoneTitle = document.getElementById("pc-dropzone-title");
 
   var dropzone = document.getElementById("pc-dropzone");
   var fileInput = document.getElementById("pc-file-input");
@@ -15,12 +19,14 @@
   var fileListEl = document.getElementById("pc-file-list");
   var lineSelect = document.getElementById("pc-line-select");
   var analyzeBtn = document.getElementById("pc-analyze-btn");
-  var questionsForm = document.getElementById("pc-questions-form");
   var inputStatus = document.getElementById("pc-input-status");
 
   var inputCard = document.getElementById("pc-input-card");
   var loadingCard = document.getElementById("pc-loading-card");
+  var loadingTitle = document.getElementById("pc-loading-title");
+  var loadingSub = document.getElementById("pc-loading-sub");
   var resultsCard = document.getElementById("pc-results-card");
+  var resultsBody = document.getElementById("pc-results-body");
   var resetBtn = document.getElementById("pc-reset-btn");
 
   var resLineBadge = document.getElementById("pc-res-line");
@@ -28,8 +34,12 @@
   var resSub = document.getElementById("pc-res-sub");
   var flagsWrap = document.getElementById("pc-flags-wrap");
   var flagsGrid = document.getElementById("pc-flags-grid");
+  var tableBlock = document.getElementById("pc-table-block");
+  var tableH = document.getElementById("pc-table-h");
+  var gapBlock = document.getElementById("pc-gap-block");
   var tableEl = document.getElementById("pc-compare-table");
   var gapGrid = document.getElementById("pc-gap-grid");
+  var gapSummary = document.getElementById("pc-gap-summary");
 
   var pdfForm = document.getElementById("pc-pdf-form");
   var pdfStatus = document.getElementById("pc-pdf-status");
@@ -41,11 +51,34 @@
   var shopSummaryEl = document.getElementById("pc-shop-summary");
   var shopStatus = document.getElementById("pc-shop-status");
 
-  var MAX_FILES = 4;
   var MAX_BYTES = 10 * 1024 * 1024;
   var ALLOWED_EXT = /\.(pdf|jpe?g|png|webp)$/i;
-  var DEFAULT_LABELS = ["Current Policy", "Quote A", "Quote B", "Quote C"];
+  var COMPARE_LABELS = ["Current Policy", "Quote A", "Quote B", "Quote C"];
 
+  var MODES = {
+    compare: {
+      min: 2,
+      max: 4,
+      title: "Compare quotes",
+      sub: "Add 2 to 4 quotes or policies.",
+      drop: "Drag and drop your files here",
+      action: "Compare",
+      loadingTitle: "Comparing your documents...",
+      loadingSub: "Lining up prices, limits, deductibles and tradeoffs."
+    },
+    gaps: {
+      min: 1,
+      max: 1,
+      title: "Check my coverage for gaps",
+      sub: "Add 1 document, such as your declarations page.",
+      drop: "Drag and drop your document here",
+      action: "Check for gaps",
+      loadingTitle: "Checking your coverage...",
+      loadingSub: "Reading your limits and looking for common gaps."
+    }
+  };
+
+  var mode = "compare";
   var files = []; // { file: File, label: string }
   var currentReport = null;
   var lastPdfBase64 = "";
@@ -84,48 +117,90 @@
     el.textContent = msg;
   }
 
-  function switchMode(mode) {
-    var isUpload = mode === "upload";
-    tabUpload.setAttribute("aria-selected", isUpload ? "true" : "false");
-    tabQuestions.setAttribute("aria-selected", isUpload ? "false" : "true");
-    panelUpload.hidden = !isUpload;
-    panelQuestions.hidden = isUpload;
-    showStatus(inputStatus, "");
+  function animateIn(el) {
+    if (!el) return;
+    el.classList.remove("pc-anim-in");
+    void el.offsetWidth;
+    el.classList.add("pc-anim-in");
   }
 
-  tabUpload.addEventListener("click", function () { switchMode("upload"); });
-  tabQuestions.addEventListener("click", function () { switchMode("questions"); });
+  function defaultLabel(idx) {
+    if (mode === "gaps") return "My Policy";
+    return COMPARE_LABELS[idx] || ("Document " + (idx + 1));
+  }
+
+  function showChoices() {
+    uploadScreen.hidden = true;
+    choiceScreen.hidden = false;
+    showStatus(inputStatus, "");
+    animateIn(choiceScreen);
+  }
+
+  function openMode(next) {
+    mode = MODES[next] ? next : "compare";
+    var m = MODES[mode];
+    files = [];
+    renderFileList();
+    uploadTitle.textContent = m.title;
+    uploadSub.textContent = m.sub;
+    dropzoneTitle.textContent = m.drop;
+    fileInput.multiple = m.max > 1;
+    choiceScreen.hidden = true;
+    uploadScreen.hidden = false;
+    showStatus(inputStatus, "");
+    animateIn(uploadScreen);
+    try { uploadTitle.focus({ preventScroll: true }); } catch (e) { uploadTitle.focus(); }
+  }
+
+  chooseCompare.addEventListener("click", function () { openMode("compare"); });
+  chooseGaps.addEventListener("click", function () { openMode("gaps"); });
+  backBtn.addEventListener("click", function () { showChoices(); });
 
   function renderFileList() {
+    var m = MODES[mode];
     fileListEl.innerHTML = "";
     files.forEach(function (entry, idx) {
       var row = document.createElement("div");
       row.className = "pc-file-item";
       row.innerHTML =
-        '<div class="pc-file-meta"><strong>' + esc(entry.file.name) + '</strong><span>' + esc(formatBytes(entry.file.size)) + '</span></div>' +
-        '<div class="pc-file-label-wrap"><label for="pc-fl-' + idx + '">Column label</label><input id="pc-fl-' + idx + '" type="text" maxlength="40" value="' + esc(entry.label) + '"></div>' +
-        '<button type="button" class="pc-file-remove" data-idx="' + idx + '">Remove</button>';
+        '<div class="pc-file-meta"><span class="pc-file-badge" aria-hidden="true">' + (idx + 1) + '</span><span class="pc-file-text"><strong>' + esc(entry.file.name) + '</strong><span>' + esc(formatBytes(entry.file.size)) + '</span></span></div>' +
+        '<div class="pc-file-label-wrap"><label for="pc-fl-' + idx + '">' + (mode === "gaps" ? "Label" : "Column label") + '</label><input id="pc-fl-' + idx + '" type="text" maxlength="40" value="' + esc(entry.label) + '"></div>' +
+        '<button type="button" class="pc-file-remove" data-idx="' + idx + '" aria-label="Remove ' + esc(entry.file.name) + '">Remove</button>';
       row.querySelector("input").addEventListener("input", function (ev) {
         files[idx].label = ev.target.value;
       });
       row.querySelector(".pc-file-remove").addEventListener("click", function () {
         files.splice(idx, 1);
         renderFileList();
+        showStatus(inputStatus, "");
       });
       fileListEl.appendChild(row);
     });
-    analyzeBtn.disabled = files.length === 0;
+    analyzeBtn.disabled = files.length < m.min;
+    if (mode === "compare") {
+      analyzeBtn.textContent = files.length === 1 ? "Add 1 more to compare" : m.action;
+    } else {
+      analyzeBtn.textContent = m.action;
+    }
+    dropzone.classList.toggle("is-full", files.length >= m.max);
   }
 
   function addFiles(incoming) {
     showStatus(inputStatus, "");
+    var m = MODES[mode];
     var list = Array.prototype.slice.call(incoming || []);
     for (var i = 0; i < list.length; i++) {
-      if (files.length >= MAX_FILES) {
-        showStatus(inputStatus, "You can compare up to 4 documents at once.", "info");
-        break;
-      }
       var f = list[i];
+      if (files.length >= m.max) {
+        if (mode === "gaps") {
+          // Gap check uses one document: the newest file replaces the previous one.
+          files = [];
+          showStatus(inputStatus, "The gap check uses 1 document, so we kept " + f.name + ".", "info");
+        } else {
+          showStatus(inputStatus, "You can compare up to 4 documents at once.", "info");
+          break;
+        }
+      }
       if (!ALLOWED_EXT.test(f.name) && !/^image\/(jpeg|png|webp)$|^application\/pdf$/i.test(f.type || "")) {
         showStatus(inputStatus, "Skipped " + f.name + ". Please upload PDF, JPG, PNG, or WEBP files.", "error");
         continue;
@@ -134,7 +209,7 @@
         showStatus(inputStatus, "Skipped " + f.name + ". Each file must be 10 MB or smaller.", "error");
         continue;
       }
-      files.push({ file: f, label: DEFAULT_LABELS[files.length] || ("Document " + (files.length + 1)) });
+      files.push({ file: f, label: defaultLabel(files.length) });
     }
     renderFileList();
   }
@@ -154,23 +229,32 @@
     addFiles(fileInput.files);
     fileInput.value = "";
   });
-  dropzone.addEventListener("dragover", function (ev) {
-    ev.preventDefault();
-    dropzone.classList.add("is-dragover");
+  ["dragenter", "dragover"].forEach(function (evt) {
+    dropzone.addEventListener(evt, function (ev) {
+      ev.preventDefault();
+      dropzone.classList.add("is-dragover");
+    });
   });
-  dropzone.addEventListener("dragleave", function () {
-    dropzone.classList.remove("is-dragover");
+  dropzone.addEventListener("dragleave", function (ev) {
+    if (ev.target === dropzone || !dropzone.contains(ev.relatedTarget)) dropzone.classList.remove("is-dragover");
   });
   dropzone.addEventListener("drop", function (ev) {
     ev.preventDefault();
     dropzone.classList.remove("is-dragover");
     addFiles(ev.dataTransfer && ev.dataTransfer.files);
   });
+  // Stop the browser from opening a file dropped outside the dropzone.
+  ["dragover", "drop"].forEach(function (evt) {
+    window.addEventListener(evt, function (ev) {
+      if (!dropzone.contains(ev.target)) ev.preventDefault();
+    });
+  });
 
   function setView(which) {
     inputCard.hidden = which !== "input";
     loadingCard.hidden = which !== "loading";
     resultsCard.hidden = which !== "results";
+    if (which === "loading") animateIn(loadingCard);
   }
 
   function statusLabel(st) {
@@ -185,11 +269,17 @@
     pdfDownloadWrap.hidden = true;
     showStatus(pdfStatus, "");
     showStatus(shopStatus, "");
+    shopForm.hidden = true;
+    shopToggleBtn.hidden = false;
+
+    var isGaps = mode === "gaps";
+    resultsCard.classList.toggle("is-gaps", isGaps);
+    resultsBody.classList.toggle("is-gaps", isGaps);
 
     resLineBadge.textContent = data.policy_line || "Policy Review";
     var docCount = (data.documents || []).length;
-    resTitle.textContent = data.mode === "questions"
-      ? "Your Plain-English Coverage Gap Check"
+    resTitle.textContent = isGaps
+      ? "Your Coverage Gap Check"
       : (docCount > 1 ? "Side-by-Side Comparison (" + docCount + " Documents)" : "Your Policy Breakdown & Gap Check");
     resSub.textContent = data.ai_status === "fallback"
       ? "We could not auto-read every line from the file, so a licensed Stockton-Hill producer can review it personally for you."
@@ -197,7 +287,7 @@
 
     // Tradeoff flags
     var flags = Array.isArray(data.tradeoff_flags) ? data.tradeoff_flags : [];
-    if (flags.length) {
+    if (flags.length && !isGaps) {
       flagsWrap.hidden = false;
       flagsGrid.innerHTML = flags.map(function (fl) {
         var cls = fl.severity === "info" ? "pc-flag-card is-info" : "pc-flag-card";
@@ -206,6 +296,18 @@
     } else {
       flagsWrap.hidden = true;
       flagsGrid.innerHTML = "";
+    }
+
+    // Order: gap mode shows the gap check first, then the coverages and limits table.
+    if (isGaps) {
+      resultsBody.appendChild(gapBlock);
+      resultsBody.appendChild(tableBlock);
+      tableH.textContent = "Your Coverages, Limits and Deductibles";
+    } else {
+      resultsBody.appendChild(flagsWrap);
+      resultsBody.appendChild(tableBlock);
+      resultsBody.appendChild(gapBlock);
+      tableH.textContent = "Aligned Comparison Table";
     }
 
     // Aligned comparison table
@@ -234,13 +336,27 @@
     });
     tbody += "</tbody>";
     tableEl.innerHTML = thead + tbody;
+    tableEl.classList.toggle("is-single", docs.length === 1);
 
     // Gap check
     var gaps = Array.isArray(data.gap_check) ? data.gap_check : [];
     gapGrid.innerHTML = gaps.map(function (g) {
       var st = g.status || "not_shown";
-      return '<div class="pc-gap-card"><div class="pc-gap-top"><h4>' + esc(g.label) + '</h4><span class="pc-pill ' + esc(st) + '">' + esc(statusLabel(st)) + '</span></div><p>' + esc(g.note) + "</p></div>";
+      return '<div class="pc-gap-card is-' + esc(st) + '"><div class="pc-gap-top"><h4>' + esc(g.label) + '</h4><span class="pc-pill ' + esc(st) + '">' + esc(statusLabel(st)) + '</span></div><p>' + esc(g.note) + "</p></div>";
     }).join("");
+    if (gaps.length) {
+      var solid = gaps.filter(function (g) { return g.status === "looks_solid"; }).length;
+      var review = gaps.filter(function (g) { return g.status === "worth_reviewing"; }).length;
+      var notShown = gaps.length - solid - review;
+      var parts = [];
+      if (solid) parts.push('<span class="pc-sum is-solid">' + solid + " looks solid</span>");
+      if (review) parts.push('<span class="pc-sum is-review">' + review + " worth reviewing</span>");
+      if (notShown) parts.push('<span class="pc-sum is-muted">' + notShown + " not shown</span>");
+      gapSummary.innerHTML = parts.join("");
+      gapSummary.hidden = false;
+    } else {
+      gapSummary.hidden = true;
+    }
 
     // Pre-fill "Have Stockton-Hill shop this for me" summary
     if (shopSummaryEl) {
@@ -248,20 +364,25 @@
     }
 
     setView("results");
+    animateIn(resultsCard);
     resultsCard.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   analyzeBtn.addEventListener("click", function () {
-    if (!files.length) return;
+    var m = MODES[mode];
+    if (files.length < m.min) return;
     showStatus(inputStatus, "");
+    loadingTitle.textContent = m.loadingTitle;
+    loadingSub.textContent = m.loadingSub;
     setView("loading");
+    loadingCard.scrollIntoView({ behavior: "smooth", block: "center" });
 
     var fd = new FormData();
     fd.append("mode", "upload");
     fd.append("policy_type", lineSelect.value || "auto_detect");
     files.forEach(function (entry, idx) {
       fd.append("doc_" + idx, entry.file, entry.file.name);
-      fd.append("label_" + idx, (entry.label || DEFAULT_LABELS[idx] || ("Document " + (idx + 1))).trim());
+      fd.append("label_" + idx, (entry.label || defaultLabel(idx)).trim());
     });
 
     fetch("/api/policy-compare/analyze", { method: "POST", body: fd })
@@ -280,31 +401,10 @@
       });
   });
 
-  questionsForm.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    showStatus(inputStatus, "");
-    setView("loading");
-
-    var fd = new FormData(questionsForm);
-    fd.append("mode", "questions");
-
-    fetch("/api/policy-compare/analyze", { method: "POST", body: fd })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (res) {
-        if (!res.ok || !res.j || !res.j.ok) {
-          setView("input");
-          showStatus(inputStatus, (res.j && res.j.message) || "Could not build your checklist. Please try again.", "error");
-          return;
-        }
-        renderResults(res.j);
-      })
-      .catch(function () {
-        setView("input");
-        showStatus(inputStatus, "Connection hiccup. Please try again.", "error");
-      });
-  });
-
   resetBtn.addEventListener("click", function () {
+    files = [];
+    renderFileList();
+    showChoices();
     setView("input");
     inputCard.scrollIntoView({ behavior: "smooth", block: "start" });
   });
